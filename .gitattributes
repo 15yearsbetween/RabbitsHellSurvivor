@@ -1,0 +1,9 @@
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+Dockerfile text eol=lf
+*.exe binary
+gradlew text eol=lf
+*.bat text eol=crlf
+*.png binary

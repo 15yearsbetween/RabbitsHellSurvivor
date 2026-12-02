@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Jeu : lancer",
+      "type": "process",
+      "command": "bash",
+      "args": ["./gradlew", "lwjgl3:run"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Jeu : compiler",
+      "type": "process",
+      "command": "bash",
+      "args": ["./gradlew", "build"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

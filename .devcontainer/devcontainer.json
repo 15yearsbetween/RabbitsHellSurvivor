@@ -1,0 +1,19 @@
+{
+  "name": "LibGDX - Java 21",
+  "initializeCommand": ["bash", ".devcontainer/prepare.sh"],
+  "dockerComposeFile": ".local/compose.yaml",
+  "service": "dev",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true,
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": ["vscjava.vscode-java-pack", "vscjava.vscode-gradle"],
+      "settings": {
+        "java.jdt.ls.java.home": "/opt/java/openjdk",
+        "java.import.gradle.java.home": "/opt/java/openjdk"
+      }
+    }
+  }
+}
