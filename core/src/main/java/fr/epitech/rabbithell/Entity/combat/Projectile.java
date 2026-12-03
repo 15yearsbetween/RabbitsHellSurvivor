@@ -21,7 +21,7 @@ public class Projectile extends Attack {
                 projectileType.getHitSize());
         this.projectileType = projectileType;
         this.enemies = enemies;
-        if (projectileType == ProjectileType.ORBE_D_ORAGE) {
+        if (projectileType.isElectricBall()) {
             this.linkSheet = SpriteSheet.verticalStrip(RayType.ARC_ELECTRIQUE.getImagePath(),
                     RayType.ARC_ELECTRIQUE.getFrameCount());
         } else {
@@ -65,7 +65,7 @@ public class Projectile extends Attack {
             directionX = MathUtils.cosDeg(angle);
             directionY = MathUtils.sinDeg(angle);
         }
-        if (projectileType == ProjectileType.ORBE_D_ORAGE) {
+        if (projectileType.isElectricBall()) {
             return new ElectricBallHit(startX, startY, getSpriteSheet(), getHitSize(), directionX, directionY,
                     projectileType.getSpeed(), getLifetime(), ElectricAttackSettings.ORBE_D_ORAGE_LINK_RANGE,
                     this);

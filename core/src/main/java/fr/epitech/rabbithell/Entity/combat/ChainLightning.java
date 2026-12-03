@@ -8,9 +8,16 @@ public class ChainLightning extends Attack {
     private final List<Enemy> enemies;
     private final SpriteSheet linkSheet;
 
+    private final RayType rayType;
+
     public ChainLightning(Trainer trainer, List<Enemy> enemies) {
-        super(RayType.PLUME_FOUDRE.getDamage(), RayType.PLUME_FOUDRE.getLifetime(), RayType.PLUME_FOUDRE.getCdr(),
-                RayType.PLUME_FOUDRE.getPierce(), trainer, RayType.PLUME_FOUDRE.getImagePath(), RayType.PLUME_FOUDRE.getLength());
+        this(RayType.PLUME_FOUDRE, trainer, enemies);
+    }
+
+    public ChainLightning(RayType rayType, Trainer trainer, List<Enemy> enemies) {
+        super(rayType.getDamage(), rayType.getLifetime(), rayType.getCdr(),
+                rayType.getPierce(), trainer, rayType.getImagePath(), rayType.getLength());
+        this.rayType = rayType;
         this.enemies = enemies;
         linkSheet = SpriteSheet.verticalStrip(RayType.ARC_ELECTRIQUE.getImagePath(),
                 RayType.ARC_ELECTRIQUE.getFrameCount());
@@ -25,7 +32,7 @@ public class ChainLightning extends Attack {
             return null;
         }
         return new ChainLightningHit(getTrainer(), targets,
-                getSpriteSheet(), linkSheet, RayType.PLUME_FOUDRE.getLifetime());
+                getSpriteSheet(), linkSheet, rayType.getLifetime());
     }
 
     @Override
