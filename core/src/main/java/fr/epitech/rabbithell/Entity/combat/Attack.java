@@ -21,6 +21,7 @@ public abstract class Attack {
     private final Trainer trainer;
     private final double hitSize;
     private final ArrayList<AttackHit> hits;
+    private final ArrayList<AttackHit> pendingHits = new ArrayList<>();
     private final SpriteSheet spriteSheet;
     private final int hitFrame;
 
@@ -58,6 +59,20 @@ public abstract class Attack {
      * shot.
      */
     protected abstract AttackHit createAttackHit();
+
+    /**
+     * Hits created when the cooldown is over. Most attacks create a single hit; behaviours such as
+     * orbitals or fans override this to create several. An empty list means nothing could be fired.
+     */
+    protected List<AttackHit> createAttackHits() {
+        AttackHit hit = createAttackHit();
+        return hit == null ? List.of() : List.of(hit);
+    }
+
+    /** Adds a hit outside of the cooldown cycle (e.g. a puddle left by a projectile). */
+    protected void addHit(AttackHit hit) {
+        pendingHits.add(hit);
+    }
 
     public void applyHits(List<Enemy> enemies) {
         for (AttackHit hit : hits) {
@@ -119,12 +134,14 @@ public abstract class Attack {
 
         this.counter = this.counter - deltaTime;
         if (this.counter <= 0) {
-            AttackHit hit = this.createAttackHit();
-            if (hit != null) {
-                hits.add(hit);
+            List<AttackHit> created = this.createAttackHits();
+            if (!created.isEmpty()) {
+                hits.addAll(created);
                 this.counter = this.cdr;
             }
         }
+        hits.addAll(pendingHits);
+        pendingHits.clear();
     }
 
     public void draw(Batch batch) {

@@ -32,11 +32,37 @@ Tu incarnes une carotte perdue sur une carte de 8192 × 8192 px, envahie par des
 | Eau | **Crocabulle** (starter) | Scaphacroc | Croquamiral |
 | Eau | Ruissot | Torrenvison | Cascavison |
 | Eau | Spinette | Spinoflot | Spinomarée |
-| Électrik | **Volfaucon** (starter) | Tonnerduc | — |
+| Électrik | **Volfaucon** (starter) | Tonnerduc | Archiduc |
 | Électrik | Bobinou | Teslabot | Teslarque |
 | Électrik | Voltinet | Renardynamo | Foudrenard |
 
-Chaque espèce a sa propre attaque.
+Chaque espèce a sa propre attaque, et chaque lignée garde une identité :
+
+| Lignée | Identité | Attaques (stade 1 → 3) |
+|---|---|---|
+| Tisonnet | forge | Coup de tison (mêlée) → Bombe de scories (projectile) → Souffle de forge (rayon) |
+| Grillot | barbecue | Charbons tournants (orbitale) → Gril brûlant (zone au sol) → Fournaise (aura) |
+| Cendrelle | lave | Morsure de cendre (mêlée, brûlure) → Crachat de lave (projectile + flaque) → Coulée de lave (traînée) |
+| Crocabulle | marine | Crachat de bulles (projectile) → Torpille d'eau (tête chercheuse) → Bordée (éventail) |
+| Ruissot | torrent | Morsure du vison (mêlée rapide) → Courant vif (fouet) → Cascade (vague, recul) |
+| Spinette | marée | Dard de bulles (ralentit) → Sillage (zone qui ralentit) → Raz-de-marée (onde de choc, recul) |
+| Croquepousse | racines | Racine fouet (fouet) → Semis tranchant (boomerang) → Rayon chlorophylle (rayon) |
+| Mousselin | chasse | Griffe moussue (mêlée) → Feuilles rasoirs (éventail) → Bond sylvestre (grosse mêlée, recul) |
+| Tondinet | jardin | Brins tranchants (orbitale) → Fil débroussailleur (aura) → Récolte (zone qui soigne) |
+| Volfaucon | ciel | Plume foudre (éclair en chaîne) → Orbe d'orage (projectile) → Foudre céleste (frappes aléatoires) |
+| Bobinou | machine | Étincelle (projectile) → Cage de Tesla (zone, étourdit) → Tempête Tesla (rayon) |
+| Voltinet | statique | Crocs statiques (mêlée, étourdit) → Queue dynamo (orbitale) → Foudre fauve (onde de choc, étourdit) |
+
+Effets possibles : **brûlure** (dégâts dans le temps), **ralentissement**, **étourdissement** et **recul**. Un lapin touché prend la couleur de son effet. Les boss résistent au ralentissement et ne subissent ni étourdissement ni recul.
+
+#### Ajouter une attaque
+
+Les attaques à comportement (orbitale, aura, zone au sol, projectile, fouet, frappes aléatoires, onde de choc, vague) sont dans `Entity/combat/skill/`. Pour en créer une nouvelle :
+
+1. ajouter une ligne dans l'enum `Skill` : un comportement existant + ses chiffres (`SkillSpec`) ;
+2. la donner à une espèce dans `CompanionAttack`.
+
+Pour un mouvement vraiment nouveau, écrire une classe qui implémente `SkillBehavior`.
 
 ### Les lapins
 
