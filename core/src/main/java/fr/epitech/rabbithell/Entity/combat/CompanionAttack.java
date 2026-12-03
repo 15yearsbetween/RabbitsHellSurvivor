@@ -18,7 +18,31 @@ public enum CompanionAttack {
     MACHRONCE(ProjectileType.SEMIS_TRANCHANT),
     DEVORARBRE(RayType.RAYON_CHLOROPHYLLE),
     VOLFAUCON(RayType.PLUME_FOUDRE),
-    TONNERDUC(ProjectileType.ORBE_D_ORAGE);
+    TONNERDUC(ProjectileType.ORBE_D_ORAGE),
+    GRILLOT(MeleeType.PINCE_A_GRILL),
+    BARBECROC(ProjectileType.BRAISE_VOLANTE),
+    ROTISSOIRE(RayType.TOURNEBROCHE),
+    CENDRELLE(MeleeType.MORSURE_DE_CENDRE),
+    MAGMABOA(RayType.CRACHAT_DE_LAVE),
+    VOLCANACONDA(ProjectileType.ERUPTION),
+    MOUSSELIN(MeleeType.GRIFFE_MOUSSUE),
+    LICHELYNX(ProjectileType.FEUILLES_RASOIRS),
+    SYLVALYNX(RayType.LUMIERE_SYLVESTRE),
+    TONDINET(ProjectileType.BRINS_TRANCHANTS),
+    DEBROUSSOR(MeleeType.FIL_DEBROUSSAILLEUR),
+    MOISSONATOR(RayType.GRAND_FAUCHAGE),
+    RUISSOT(ProjectileType.ECLABOUSSURE),
+    TORRENVISON(ProjectileType.COURANT_VIF),
+    CASCAVISON(RayType.CASCADE),
+    SPINETTE(ProjectileType.DARD_DE_BULLES),
+    SPINOFLOT(RayType.SILLAGE),
+    SPINOMAREE(ProjectileType.RAZ_DE_MAREE),
+    BOBINOU(ProjectileType.ETINCELLE),
+    TESLABOT(RayType.ARC_DE_TESLA),
+    TESLARQUE(ProjectileType.TEMPETE_TESLA),
+    VOLTINET(RayType.CROCS_STATIQUES),
+    RENARDYNAMO(ProjectileType.BOULE_DYNAMO),
+    FOUDRENARD(RayType.FOUDRE_FAUVE);
 
     private final Enum<?> attackType;
 
@@ -42,8 +66,8 @@ public enum CompanionAttack {
             return new Melee(meleeType, trainer);
         }
         if (attackType instanceof RayType rayType) {
-            if (rayType == RayType.PLUME_FOUDRE) {
-                return new ChainLightning(trainer, enemies);
+            if (rayType.isChainLightning()) {
+                return new ChainLightning(rayType, trainer, enemies);
             }
             return new Ray(rayType, trainer);
         }

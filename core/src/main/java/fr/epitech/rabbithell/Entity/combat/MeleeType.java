@@ -2,7 +2,11 @@ package fr.epitech.rabbithell.Entity.combat;
 
 public enum MeleeType {
     COUP_DE_TISON(16, 0.2f, 1.2f, 1, "attack/coup_de_tison.png", 100, 100f, 3),
-    RACINE_FOUET(12, 0.4f, 1.5f, 2, "attack/racine_fouet.png", 180, 90f, 3);
+    RACINE_FOUET(12, 0.4f, 1.5f, 2, "attack/racine_fouet.png", 180, 90f, 3),
+    PINCE_A_GRILL(18, 0.2f, 1.3f, 1, "attack/coup_de_tison.png", 110, 100f, 3),
+    MORSURE_DE_CENDRE(14, 0.3f, 1.1f, 2, "attack/coup_de_tison.png", 120, 90f, 3),
+    GRIFFE_MOUSSUE(14, 0.3f, 1.3f, 2, "attack/racine_fouet.png", 160, 90f, 3),
+    FIL_DEBROUSSAILLEUR(40, 0.4f, 1.4f, 4, "attack/racine_fouet.png", 220, 100f, 3);
 
     private final int damage;
     private final float lifetime;

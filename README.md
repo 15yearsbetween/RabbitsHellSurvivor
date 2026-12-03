@@ -10,21 +10,33 @@ Développé en Java 21 avec [libGDX](https://libgdx.com/) par le studio **15year
 
 Tu incarnes une carotte perdue sur une carte de 8192 × 8192 px, envahie par des lapins corrompus. Tes compagnons attaquent automatiquement. Toi, tu te déplaces, tu ramasses l'expérience et tu fais les bons choix à chaque niveau.
 
-- **4 lignées de compagnons**, une par élément. Elles évoluent aux niveaux 4 et 8, jusqu'au niveau 10.
-- **Capture** : les trois lignées que tu n'as pas choisies au départ t'attendent chacune dans un coin de la carte. L'équipe compte au maximum 4 compagnons.
+- **12 lignées de compagnons**, 3 par élément. Elles évoluent aux niveaux 4 et 8, jusqu'au niveau 10. Tu choisis ton starter parmi 4 d'entre elles (une par élément).
+- **Capture** : à chaque partie, un compagnon sauvage tiré au sort t'attend dans le coin de la carte de chaque élément. L'équipe compte au maximum 4 compagnons.
 - **Fusions** : deux compagnons d'éléments différents arrivés au niveau 10 peuvent fusionner une fois. Ils débloquent une attaque spéciale permanente : Orage ascendant, Tsunami électrique, Éruption de vapeur, Nénuphar engloutissant, Ronces infernales ou Anneau foudroyant.
 - **Montée de niveau** : à chaque niveau, tu choisis une carte parmi 4 (fusion, niveau d'un compagnon, bonus passif).
 
 ### L'équipe de prédateurs
 
-![Les 11 compagnons](docs/equipe.png)
+![Les 4 lignées de départ](docs/equipe.png)
+
+![Les 8 autres lignées](docs/nouveaux.png)
 
 | Élément | Stade 1 | Stade 2 | Stade 3 |
 |---|---|---|---|
-| Feu | Tisonnet | Fournaille | Hautfourneau |
-| Plante | Croquepousse | Mâchronce | Dévorarbre |
-| Eau | Crocabulle | Scaphacroc | Croquamiral |
-| Électrik | Volfaucon | Tonnerduc | — |
+| Feu | **Tisonnet** (starter) | Fournaille | Hautfourneau |
+| Feu | Grillot | Barbecroc | Rôtissoire |
+| Feu | Cendrelle | Magmaboa | Volcanaconda |
+| Plante | **Croquepousse** (starter) | Mâchronce | Dévorarbre |
+| Plante | Mousselin | Lichelynx | Sylvalynx |
+| Plante | Tondinet | Débroussor | Moissonator |
+| Eau | **Crocabulle** (starter) | Scaphacroc | Croquamiral |
+| Eau | Ruissot | Torrenvison | Cascavison |
+| Eau | Spinette | Spinoflot | Spinomarée |
+| Électrik | **Volfaucon** (starter) | Tonnerduc | — |
+| Électrik | Bobinou | Teslabot | Teslarque |
+| Électrik | Voltinet | Renardynamo | Foudrenard |
+
+Chaque espèce a sa propre attaque.
 
 ### Les lapins
 

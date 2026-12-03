@@ -29,7 +29,6 @@ public class Ray extends Attack {
                 rayType.getLength(),
                 rayType.getThickness(),
                 this::getLifetime,
-                rayType == RayType.SOUFFLE_DE_FORGE || rayType == RayType.BORDEE
-                        || rayType == RayType.RAYON_CHLOROPHYLLE);
+                rayType.hasContinuousDamage());
     }
 }

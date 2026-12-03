@@ -164,19 +164,23 @@ public class GameScreen implements Screen {
     }
 
     private void placeWildCompanion() {
-        for (EvolutionLine line : EvolutionLine.values()) {
-            if (line == starterLine) {
-                continue;
-            }
-            Vector2 zone = switch (line) {
-                case TISONNET -> FIRE_ZONE;
-                case CROCABULLE -> WATER_ZONE;
-                case CROQUEPOUSSE -> GRASS_ZONE;
-                case VOLFAUCON -> ELECTRIC_ZONE;
-            };
-            Companion wild = createEquippedCompanion(line, zone.x, zone.y);
-            pickups.add(new WildCompanion(zone.x, zone.y, wild));
+        // One wild companion per type zone, drawn at random among the lines of that type
+        // (the starter line is left out of its own zone).
+        placeRandomWildCompanion("Feu", FIRE_ZONE);
+        placeRandomWildCompanion("Eau", WATER_ZONE);
+        placeRandomWildCompanion("Plante", GRASS_ZONE);
+        placeRandomWildCompanion("Electrique", ELECTRIC_ZONE);
+    }
+
+    private void placeRandomWildCompanion(String type, Vector2 zone) {
+        ArrayList<EvolutionLine> candidates = new ArrayList<>(EvolutionLine.ofType(type));
+        candidates.remove(starterLine);
+        if (candidates.isEmpty()) {
+            return;
         }
+        EvolutionLine line = candidates.get(MathUtils.random(candidates.size() - 1));
+        Companion wild = createEquippedCompanion(line, zone.x, zone.y);
+        pickups.add(new WildCompanion(zone.x, zone.y, wild));
     }
 
     private Companion createEquippedCompanion(EvolutionLine line, float x, float y) {

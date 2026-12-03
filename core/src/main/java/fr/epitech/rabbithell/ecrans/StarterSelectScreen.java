@@ -22,7 +22,7 @@ import fr.epitech.rabbithell.graphics.SpriteSheet;
 public class StarterSelectScreen implements Screen {
     private static final int WORLD_WIDTH = 1600;
     private static final int WORLD_HEIGHT = 900;
-    private static final EvolutionLine[] STARTERS = EvolutionLine.values();
+    private static final EvolutionLine[] STARTERS = EvolutionLine.STARTERS;
 
     private final RabbitHellSurvivor game;
     private int selectedIndex = 0;
