@@ -1,12 +1,19 @@
 package fr.epitech.rabbithell.Entity.combat;
 
+import com.badlogic.gdx.graphics.Color;
+
 public enum MeleeType {
     COUP_DE_TISON(16, 0.2f, 1.2f, 1, "attack/coup_de_tison.png", 100, 100f, 3),
-    RACINE_FOUET(12, 0.4f, 1.5f, 2, "attack/racine_fouet.png", 180, 90f, 3),
-    PINCE_A_GRILL(18, 0.2f, 1.3f, 1, "attack/coup_de_tison.png", 110, 100f, 3),
-    MORSURE_DE_CENDRE(14, 0.3f, 1.1f, 2, "attack/coup_de_tison.png", 120, 90f, 3),
-    GRIFFE_MOUSSUE(14, 0.3f, 1.3f, 2, "attack/racine_fouet.png", 160, 90f, 3),
-    FIL_DEBROUSSAILLEUR(40, 0.4f, 1.4f, 4, "attack/racine_fouet.png", 220, 100f, 3);
+    MORSURE_DE_CENDRE(14, 0.3f, 1.1f, 2, "attack/coup_de_tison.png", 120, 90f, 3,
+            AttackEffect.BURN, 6f, new Color(1f, 0.65f, 0.35f, 1f)),
+    MORSURE_DU_VISON(13, 0.2f, 0.7f, 1, "attack/coup_de_tison.png", 90, 80f, 3,
+            AttackEffect.NONE, 0f, new Color(0.55f, 0.85f, 1f, 1f)),
+    GRIFFE_MOUSSUE(14, 0.3f, 1.3f, 2, "attack/coup_de_tison.png", 140, 90f, 3,
+            AttackEffect.NONE, 0f, new Color(0.6f, 1f, 0.5f, 1f)),
+    BOND_SYLVESTRE(60, 0.3f, 2f, 6, "attack/coup_de_tison.png", 220, 110f, 3,
+            AttackEffect.KNOCKBACK, 200f, new Color(0.55f, 1f, 0.45f, 1f)),
+    CROCS_STATIQUES(14, 0.2f, 1.2f, 2, "attack/coup_de_tison.png", 110, 90f, 3,
+            AttackEffect.STUN, 0.5f, new Color(1f, 1f, 0.45f, 1f));
 
     private final int damage;
     private final float lifetime;
@@ -16,9 +23,20 @@ public enum MeleeType {
     private final double hitSize;
     private final float hitDistance;
     private final int hitFrame;
+    private final AttackEffect effect;
+    private final float effectPower;
+    private final Color tint;
 
     MeleeType(int damage, float lifetime, float cdr, int pierce, String imagePath,
             double hitSize, float hitDistance, int hitFrame) {
+        this(damage, lifetime, cdr, pierce, imagePath, hitSize, hitDistance, hitFrame, AttackEffect.NONE, 0f, null);
+    }
+
+    MeleeType(int damage, float lifetime, float cdr, int pierce, String imagePath,
+            double hitSize, float hitDistance, int hitFrame, AttackEffect effect, float effectPower, Color tint) {
+        this.effect = effect;
+        this.effectPower = effectPower;
+        this.tint = tint;
         this.damage = damage;
         this.lifetime = lifetime;
         this.cdr = cdr;
@@ -59,5 +77,17 @@ public enum MeleeType {
 
     public int getHitFrame() {
         return hitFrame;
+    }
+
+    public AttackEffect getEffect() {
+        return effect;
+    }
+
+    public float getEffectPower() {
+        return effectPower;
+    }
+
+    public Color getTint() {
+        return tint;
     }
 }

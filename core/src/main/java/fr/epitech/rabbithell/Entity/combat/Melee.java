@@ -11,8 +11,11 @@ public class Melee extends Attack {
 
     @Override
     protected AttackHit createAttackHit() {
-        return new MeleeHit(getTrainer(), getSpriteSheet(), getHitSize(), meleeType.getHitDistance(), getLifetime(),
-                getHitFrame());
+        MeleeHit hit = new MeleeHit(getTrainer(), getSpriteSheet(), getHitSize(), meleeType.getHitDistance(),
+                getLifetime(), getHitFrame());
+        hit.setEffect(meleeType.getEffect(), meleeType.getEffectPower());
+        hit.setTint(meleeType.getTint());
+        return hit;
     }
 
 }

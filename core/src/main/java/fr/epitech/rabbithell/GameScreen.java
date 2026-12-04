@@ -342,12 +342,19 @@ public class GameScreen implements Screen {
 
         for (int i = 0; i < enemies.size(); i++) {
             Enemy enemy = enemies.get(i);
+            Color statusTint = enemy.getStatusTint();
+            if (statusTint != null) {
+                batch.setColor(statusTint);
+            }
             batch.draw(
                     enemy.getSprite(),
                     enemy.getPositionX(),
                     enemy.getPositionY(),
                     (float) enemy.getSize(),
                     (float) enemy.getSize());
+            if (statusTint != null) {
+                batch.setColor(Color.WHITE);
+            }
         }
 
         for (Companion companion : trainer.getTeam()) {

@@ -2,6 +2,7 @@ package fr.epitech.rabbithell.Entity.combat;
 
 import java.util.List;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
@@ -18,6 +19,9 @@ public abstract class AttackHit extends Entity {
     private final int hitFrame;
     private boolean hasStruck = false;
     private boolean striking = false;
+    private AttackEffect effect = AttackEffect.NONE;
+    private float effectPower;
+    private Color tint;
 
     protected AttackHit(float positionX, float positionY, SpriteSheet spriteSheet, double size, float lifetime,
             int hitFrame) {
@@ -60,6 +64,7 @@ public abstract class AttackHit extends Entity {
         for (Enemy enemy : enemies) {
             if (touches(enemy)) {
                 enemy.takeDamage(damage);
+                onEnemyHit(enemy);
                 System.out.println(enemy.getName() + " hit, HP left: " + enemy.getHp_act());
                 hitCount++;
                 if (hitCount >= pierce) {
@@ -71,6 +76,47 @@ public abstract class AttackHit extends Entity {
 
     public void applyDamage(List<Enemy> enemies, int damage, int pierce, float delta) {
         applyDamage(enemies, damage, pierce);
+    }
+
+    /** Secondary effect (burn, slow, stun, knockback) applied to every enemy this hit touches. */
+    public void setEffect(AttackEffect effect, float power) {
+        this.effect = effect == null ? AttackEffect.NONE : effect;
+        this.effectPower = power;
+    }
+
+    /** Colour multiplied with the sprite when drawing (null = original colours). */
+    public void setTint(Color tint) {
+        this.tint = tint;
+    }
+
+    /** Called by subclasses right after damaging an enemy. */
+    protected void onEnemyHit(Enemy enemy) {
+        effect.apply(enemy, effectPower, getEffectSourceX(), getEffectSourceY());
+    }
+
+    /** Point the effects come from (used by knockback). */
+    protected float getEffectSourceX() {
+        return getPositionX() + (float) getSize() / 2f;
+    }
+
+    protected float getEffectSourceY() {
+        return getPositionY() + (float) getSize() / 2f;
+    }
+
+    /** Applies the tint to the batch and returns the previous colour, to give back to restoreTint. */
+    protected Color applyTint(Batch batch) {
+        if (tint == null) {
+            return null;
+        }
+        Color previous = batch.getColor().cpy();
+        batch.setColor(tint);
+        return previous;
+    }
+
+    protected void restoreTint(Batch batch, Color previous) {
+        if (previous != null) {
+            batch.setColor(previous);
+        }
     }
 
     public void update(float delta) {
@@ -111,7 +157,9 @@ public abstract class AttackHit extends Entity {
         float width = (float) getSize();
         float height = getDrawnHeight();
         float drawY = getPositionY() + (width - height) / 2;
+        Color previous = applyTint(batch);
         batch.draw(frame, getPositionX(), drawY, width / 2, height / 2, width, height, 1f, 1f, getRotation());
+        restoreTint(batch, previous);
     }
 
     private void updateFrame() {
