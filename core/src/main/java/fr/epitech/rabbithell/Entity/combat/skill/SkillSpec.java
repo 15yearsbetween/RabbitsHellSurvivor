@@ -27,6 +27,8 @@ public final class SkillSpec {
     int loopFrames;
     float pictureScale = 1f;
     float pictureShiftY;
+    float impactAt;
+    Skill followUp;
     float frameTime = 0.1f;
 
     private SkillSpec(String image) {
@@ -80,6 +82,18 @@ public final class SkillSpec {
 
     /** Trainer HP restored each tick while standing in the zone. */
     public SkillSpec heal(float amount) { this.heal = amount; return this; }
+
+    /** Hits only once this fraction of the duration has passed (0 = right away). */
+    public SkillSpec impactAt(float fraction) {
+        this.impactAt = fraction;
+        return this;
+    }
+
+    /** Skill left behind or triggered by this one (a puddle, a pounce...). It must be declared above in Skill. */
+    public SkillSpec followUp(Skill skill) {
+        this.followUp = skill;
+        return this;
+    }
 
     /** Draws the picture bigger than the hit area and moves it up (see AreaHit#picture). */
     public SkillSpec picture(float scale, float shiftY) {

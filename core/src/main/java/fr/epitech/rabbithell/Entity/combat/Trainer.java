@@ -9,11 +9,13 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 import fr.epitech.rabbithell.Entity.LivingEntity;
+import fr.epitech.rabbithell.Entity.combat.skill.SkillAttack;
 import fr.epitech.rabbithell.collision.CollisionManager;
 import fr.epitech.rabbithell.graphics.SpriteSheet;
 
 public class Trainer extends LivingEntity {
     private final List<FusionAttack> fusions = new ArrayList<>();
+    private final List<Attack> combos = new ArrayList<>();
     private int xp;
     private int level = 1;
     private int xpToNextLevel = 5;
@@ -166,13 +168,33 @@ public class Trainer extends LivingEntity {
 
     }
 
+    /** Same rule for fusions and combos: two different team members at max level that never joined before. */
+    private boolean canJoin(Companion first, Companion second) {
+        return first != second && team.contains(first) && team.contains(second)
+                && first.getLevel() == Companion.MAX_LEVEL && second.getLevel() == Companion.MAX_LEVEL
+                && !first.hasFused() && !second.hasFused();
+    }
+
     FusionType eligibleFusion(Companion first, Companion second) {
-        if (first == second || !team.contains(first) || !team.contains(second)
-                || first.getLevel() != Companion.MAX_LEVEL || second.getLevel() != Companion.MAX_LEVEL
-                || first.hasFused() || second.hasFused()) {
-            return null;
+        return canJoin(first, second) ? FusionType.between(first, second) : null;
+    }
+
+    ComboType eligibleCombo(Companion first, Companion second) {
+        return canJoin(first, second) ? ComboType.between(first, second) : null;
+    }
+
+    void combine(Companion first, Companion second) {
+        ComboType kind = eligibleCombo(first, second);
+        if (kind != null) {
+            combos.add(new SkillAttack(kind.skill, this, first.getAttackEnemies()));
+            first.markFused();
+            second.markFused();
         }
-        return FusionType.between(first, second);
+    }
+
+    /** Permanent attacks unlocked by combos. */
+    public List<Attack> getCombos() {
+        return Collections.unmodifiableList(combos);
     }
 
     void fuse(Companion first, Companion second) {
@@ -193,6 +215,10 @@ public class Trainer extends LivingEntity {
             fusion.dispose();
         }
         fusions.clear();
+        for (Attack combo : combos) {
+            combo.dispose();
+        }
+        combos.clear();
         for (Companion companion : this.team) {
             companion.dispose();
         }

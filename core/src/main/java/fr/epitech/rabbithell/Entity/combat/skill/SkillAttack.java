@@ -46,13 +46,27 @@ public class SkillAttack extends Attack {
 
     /** Leaves the follow-up skill (a puddle, for instance) at the given point. */
     void spawnFollowUp(float x, float y) {
+        spawnFollowUp(x, y, 0f);
+    }
+
+    /** Leaves the follow-up zone at the given point after {@code delay} seconds. */
+    void spawnFollowUp(float x, float y, float delay) {
         Skill followUp = skill.followUp();
         if (followUp == null) {
             return;
         }
-        AttackHit hit = GroundZoneBehavior.zoneAt(this, followUp.spec(), followUpSheet, x, y);
-        dress(hit, followUp.spec());
+        spawn(GroundZoneBehavior.zoneAt(this, followUp.spec(), followUpSheet, x, y, delay), followUp.spec());
+    }
+
+    /** Adds a hit created during the fight (not at cast time), with the effect and tint of {@code spec}. */
+    void spawn(AttackHit hit, SkillSpec spec) {
+        dress(hit, spec);
         addHit(hit);
+    }
+
+    /** Picture of the follow-up skill, or null. */
+    SpriteSheet followUpSheet() {
+        return followUpSheet;
     }
 
     public Skill getSkill() {

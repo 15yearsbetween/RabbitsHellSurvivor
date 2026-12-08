@@ -144,9 +144,21 @@ public abstract class Attack {
         pendingHits.clear();
     }
 
+    /** Draws the hits that stand above the ground (projectiles, slashes...). */
     public void draw(Batch batch) {
         for (AttackHit hit : hits) {
-            hit.draw(batch);
+            if (!hit.isOnGround()) {
+                hit.draw(batch);
+            }
+        }
+    }
+
+    /** Draws the hits lying on the ground, before the entities so they appear underneath. */
+    public void drawGround(Batch batch) {
+        for (AttackHit hit : hits) {
+            if (hit.isOnGround()) {
+                hit.draw(batch);
+            }
         }
     }
 

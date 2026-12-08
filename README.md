@@ -13,6 +13,11 @@ Tu incarnes une carotte perdue sur une carte de 8192 × 8192 px, envahie par des
 - **12 lignées de compagnons**, 3 par élément. Elles évoluent aux niveaux 4 et 8, jusqu'au niveau 10. Tu choisis ton starter parmi 4 d'entre elles (une par élément).
 - **Capture** : à chaque partie, un compagnon sauvage tiré au sort t'attend dans le coin de la carte de chaque élément. L'équipe compte au maximum 4 compagnons.
 - **Fusions** : deux compagnons d'éléments différents arrivés au niveau 10 peuvent fusionner une fois. Ils débloquent une attaque spéciale permanente : Orage ascendant, Tsunami électrique, Éruption de vapeur, Nénuphar engloutissant, Ronces infernales ou Anneau foudroyant.
+- **Combos** : deux prédateurs du **même** élément arrivés au niveau 10 peuvent s'unir, avec la même règle que les fusions (une seule fois par compagnon). Ils débloquent une attaque permanente :
+  - Feu, **Barbecue volcanique** : une pluie de braises laisse des flaques de lave.
+  - Eau, **Déluge** : une pluie battante autour de toi ralentit fortement les lapins.
+  - Plante, **Piège de la jungle** : des racines immobilisent les lapins, puis le lynx bondit sur chacun.
+  - Électrik, **Surcharge** : les lapins touchés se chargent et explosent en chaîne sur leurs voisins.
 - **Montée de niveau** : à chaque niveau, tu choisis une carte parmi 4 (fusion, niveau d'un compagnon, bonus passif).
 
 ### L'équipe de prédateurs

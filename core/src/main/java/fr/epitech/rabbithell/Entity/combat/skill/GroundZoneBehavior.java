@@ -40,9 +40,16 @@ public class GroundZoneBehavior implements SkillBehavior {
 
     /** A still zone at (x, y) described by {@code spec}; also used for the puddles left by projectiles. */
     static AreaHit zoneAt(SkillAttack attack, SkillSpec spec, SpriteSheet sheet, float x, float y) {
+        return zoneAt(attack, spec, sheet, x, y, 0f);
+    }
+
+    /** Same zone, appearing only after {@code delay} seconds. */
+    static AreaHit zoneAt(SkillAttack attack, SkillSpec spec, SpriteSheet sheet, float x, float y, float delay) {
         AreaHit zone = new AreaHit(sheet, AreaHit.Shape.CIRCLE, AreaHit.DamageMode.TICK, spec.damage, spec.tick,
-                spec.duration, (age, out) -> out.set(x, y), age -> spec.size / 2f, age -> 0f);
+                spec.duration + delay, (age, out) -> out.set(x, y), age -> spec.size / 2f, age -> 0f);
+        zone.delay(delay);
         zone.loop(spec.loopFrames > 0 ? spec.loopFrames : sheet.getRowCount(), spec.frameTime);
+        zone.setOnGround(true);
         if (spec.heal > 0) {
             zone.heals(attack.trainer(), spec.heal);
         }

@@ -117,6 +117,11 @@ public class Companion extends Entity {
         attack.add(signatureAttack);
     }
 
+    /** Enemies list the companion's attacks aim at. */
+    List<Enemy> getAttackEnemies() {
+        return attackEnemies;
+    }
+
     public void applyHits(List<Enemy> enemies) {
         for (Attack currentAttack : this.attack) {
             currentAttack.applyHits(enemies);
@@ -170,6 +175,12 @@ public class Companion extends Entity {
 
         for (Attack currentAttack : this.attack) {
             currentAttack.update(deltaTime);
+        }
+    }
+
+    public void drawGroundAttacks(Batch batch) {
+        for (Attack currentAttack : this.attack) {
+            currentAttack.drawGround(batch);
         }
     }
 

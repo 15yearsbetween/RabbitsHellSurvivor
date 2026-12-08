@@ -17,6 +17,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.Align;
 
 import fr.epitech.rabbithell.Entity.upgrade.HealUpgrade;
+import fr.epitech.rabbithell.Entity.combat.ComboUpgrade;
 import fr.epitech.rabbithell.Entity.combat.FusionUpgrade;
 import fr.epitech.rabbithell.Entity.upgrade.MaxHpUpgrade;
 import fr.epitech.rabbithell.Entity.upgrade.SpeedUpgrade;
@@ -70,7 +71,9 @@ public class LevelUpMenu {
         passives.add(new MaxHpUpgrade());
         Collections.shuffle(passives);
 
-        List<FusionUpgrade> fusions = FusionUpgrade.available(trainer);
+        // fusions (two elements) and combos (same element) follow the same rule: at most one offered
+        List<Upgrade> fusions = new ArrayList<>(FusionUpgrade.available(trainer));
+        fusions.addAll(ComboUpgrade.available(trainer));
         Collections.shuffle(fusions);
 
         ArrayList<Companion> team = new ArrayList<>(trainer.getTeam());
