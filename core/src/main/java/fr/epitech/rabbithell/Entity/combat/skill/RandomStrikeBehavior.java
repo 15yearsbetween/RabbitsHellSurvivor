@@ -39,7 +39,10 @@ public class RandomStrikeBehavior implements SkillBehavior {
             AreaHit strike = new AreaHit(attack.sheet(), AreaHit.Shape.CIRCLE, AreaHit.DamageMode.ONCE, spec.damage,
                     spec.duration, spec.duration + delay, (age, out) -> out.set(x, y),
                     age -> spec.size / 2f, age -> 0f);
-            hits.add(strike.delay(delay).picture(spec.pictureScale, spec.pictureShiftY));
+            strike.delay(delay).armAfter(spec.duration * spec.impactAt).picture(spec.pictureScale, spec.pictureShiftY);
+            hits.add(strike);
+            // a skill with a follow-up leaves it where the strike lands (a lava puddle, for instance)
+            attack.spawnFollowUp(x, y, delay + spec.duration * spec.impactAt);
         }
         return hits;
     }

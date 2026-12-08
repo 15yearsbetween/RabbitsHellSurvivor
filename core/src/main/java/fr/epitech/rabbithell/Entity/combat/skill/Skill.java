@@ -6,6 +6,7 @@ import fr.epitech.rabbithell.Entity.combat.AttackEffect;
  * Every skill built on a {@link SkillBehavior}: one line = one attack (Type Object pattern).
  * To create a new attack, add a constant here with an existing behaviour and its numbers,
  * then give it to a species in {@code CompanionAttack}.
+ * The combos of two predators of one element are also skills (see ComboType).
  * The classic attacks (melee, simple projectile, ray, chain lightning) stay in MeleeType,
  * ProjectileType and RayType.
  */
@@ -14,6 +15,10 @@ public enum Skill {
     FLAQUE_DE_LAVE(new GroundZoneBehavior(GroundZoneBehavior.Placement.TRAINER),
             SkillSpec.image("attack/skill/flaque_de_lave.png").damage(22).duration(2.5f).size(90f).tick(0.5f)
                     .effect(AttackEffect.BURN, 6f).loop(6, 0.12f)),
+    // pounce of the lynx at the end of PIEGE_DE_LA_JUNGLE (only used as a follow-up, never cast alone)
+    BOND_DU_LYNX(new TrapBehavior(),
+            SkillSpec.image("attack/coup_de_tison.png").damage(130).duration(0.35f).size(80f)
+                    .tint(0.55f, 1f, 0.45f, 1f)),
 
     // ---------------------------------------------------------------- Feu
     CHARBONS_TOURNANTS(new OrbitalBehavior(3, 0.6f),
@@ -27,7 +32,7 @@ public enum Skill {
                     .tick(0.5f).pierce(100).effect(AttackEffect.BURN, 12f).loop(6, 0.08f)),
     CRACHAT_DE_LAVE(new ProjectileBehavior(MovingHit.Motion.STRAIGHT, 1, 0f, false),
             SkillSpec.image("attack/bombe_de_scories.png").damage(55).cooldown(1.8f).duration(1.4f).size(48f)
-                    .range(380f).speed(300f)),
+                    .range(380f).speed(300f).followUp(FLAQUE_DE_LAVE)),
     COULEE_DE_LAVE(new GroundZoneBehavior(GroundZoneBehavior.Placement.TRAINER),
             SkillSpec.image("attack/skill/flaque_de_lave.png").damage(40).cooldown(0.35f).duration(3f).size(70f)
                     .tick(0.5f).pierce(100).effect(AttackEffect.BURN, 14f).loop(6, 0.12f)),
@@ -88,7 +93,22 @@ public enum Skill {
                     .range(72f).tick(0.4f).effect(AttackEffect.STUN, 0.15f)),
     FOUDRE_FAUVE(new ShockwaveBehavior(),
             SkillSpec.image("attack/skill/onde.png").damage(105).cooldown(2.6f).duration(0.55f).range(150f)
-                    .pierce(100).effect(AttackEffect.STUN, 0.6f).tint(1f, 0.95f, 0.45f, 0.95f));
+                    .pierce(100).effect(AttackEffect.STUN, 0.6f).tint(1f, 0.95f, 0.45f, 0.95f)),
+
+    // ---------------------------------------------------------------- combos (two predators of one element)
+    BARBECUE_VOLCANIQUE(new RandomStrikeBehavior(5),
+            SkillSpec.image("attack/skill/meteore_braise.png").damage(80).cooldown(2.6f).duration(0.8f).size(70f)
+                    .range(420f).pierce(100).impactAt(0.45f).picture(2f, 0f).effect(AttackEffect.BURN, 10f)
+                    .followUp(FLAQUE_DE_LAVE)),
+    DELUGE(new AuraBehavior(),
+            SkillSpec.image("attack/skill/deluge.png").damage(20).cooldown(6f).duration(6f).range(175f).tick(0.5f)
+                    .pierce(100).effect(AttackEffect.SLOW, 0.3f).loop(6, 0.07f)),
+    PIEGE_DE_LA_JUNGLE(new TrapBehavior(),
+            SkillSpec.image("attack/skill/racines_piege.png").damage(25).cooldown(3.5f).duration(1.6f).size(160f)
+                    .range(350f).pierce(100).effect(AttackEffect.STUN, 1.6f).followUp(BOND_DU_LYNX)),
+    SURCHARGE(new SurchargeBehavior(16, 0.3f),
+            SkillSpec.image("attack/skill/decharge.png").damage(75).cooldown(3f).duration(0.45f).size(110f)
+                    .range(330f).pierce(100).effect(AttackEffect.STUN, 1f));
 
     private final SkillBehavior behavior;
     private final SkillSpec spec;
@@ -108,6 +128,6 @@ public enum Skill {
 
     /** Skill left behind when this skill's projectile disappears, or null. */
     public Skill followUp() {
-        return this == CRACHAT_DE_LAVE ? FLAQUE_DE_LAVE : null;
+        return spec.followUp;
     }
 }

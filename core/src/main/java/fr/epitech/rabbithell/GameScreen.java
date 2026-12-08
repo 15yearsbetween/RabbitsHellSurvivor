@@ -26,6 +26,7 @@ import com.badlogic.gdx.math.Vector2;
 import fr.epitech.rabbithell.Entity.enemy.Enemy;
 import fr.epitech.rabbithell.Entity.factory.EnemyFactory;
 import fr.epitech.rabbithell.Entity.factory.EnemyFactory.EnemyType;
+import fr.epitech.rabbithell.Entity.combat.Attack;
 import fr.epitech.rabbithell.Entity.combat.FusionAttack;
 import fr.epitech.rabbithell.Entity.pickup.Pickup;
 import fr.epitech.rabbithell.Entity.combat.Companion;
@@ -293,6 +294,10 @@ public class GameScreen implements Screen {
         for (FusionAttack fusion : trainer.getFusions()) {
             fusion.update(enemies, delta, viewport.getWorldWidth(), viewport.getWorldHeight());
         }
+        for (Attack combo : trainer.getCombos()) {
+            combo.update(delta);
+            combo.applyHits(enemies, delta);
+        }
 
         for (int i = enemies.size() - 1; i >= 0; i--) {
             if (enemies.get(i).isDead()) {
@@ -329,6 +334,9 @@ public class GameScreen implements Screen {
         }
         for (Companion companion : trainer.getTeam()) {
             companion.drawGroundAttacks(batch);
+        }
+        for (Attack combo : trainer.getCombos()) {
+            combo.drawGround(batch);
         }
 
         for (Pickup pickup : pickups) {
@@ -368,6 +376,9 @@ public class GameScreen implements Screen {
                     (float) companion.getSize(),
                     (float) companion.getSize());
             companion.drawAttacks(batch);
+        }
+        for (Attack combo : trainer.getCombos()) {
+            combo.draw(batch);
         }
         for (FusionAttack fusion : trainer.getFusions()) {
             fusion.drawForeground(batch);

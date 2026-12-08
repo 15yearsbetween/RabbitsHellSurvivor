@@ -53,6 +53,7 @@ public class AreaHit extends AttackHit {
 
     private float age;
     private float delay;
+    private float armTime;
     private float rotation;
     private float pictureScale = 1f;
     private float pictureShiftY;
@@ -114,6 +115,12 @@ public class AreaHit extends AttackHit {
         return this;
     }
 
+    /** The area only starts hurting {@code seconds} after appearing (e.g. when a falling meteor lands). */
+    public AreaHit armAfter(float seconds) {
+        this.armTime = seconds;
+        return this;
+    }
+
     /** Loops over the first {@code frames} frames instead of playing the strip once over the lifetime. */
     public AreaHit loop(int frames, float secondsPerFrame) {
         this.loopFrames = frames;
@@ -153,7 +160,7 @@ public class AreaHit extends AttackHit {
 
     @Override
     public void applyDamage(List<Enemy> enemies, int ignoredDamage, int pierce) {
-        if (age < delay || isFinished()) {
+        if (age < delay + armTime || isFinished()) {
             return;
         }
         updateBounds();

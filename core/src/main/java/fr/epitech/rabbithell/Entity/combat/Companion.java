@@ -117,6 +117,11 @@ public class Companion extends Entity {
         attack.add(signatureAttack);
     }
 
+    /** Enemies list the companion's attacks aim at. */
+    List<Enemy> getAttackEnemies() {
+        return attackEnemies;
+    }
+
     public void applyHits(List<Enemy> enemies) {
         for (Attack currentAttack : this.attack) {
             currentAttack.applyHits(enemies);
