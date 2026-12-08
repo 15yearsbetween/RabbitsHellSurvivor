@@ -173,6 +173,12 @@ public class Companion extends Entity {
         }
     }
 
+    public void drawGroundAttacks(Batch batch) {
+        for (Attack currentAttack : this.attack) {
+            currentAttack.drawGround(batch);
+        }
+    }
+
     public void drawAttacks(Batch batch) {
         for (Attack currentAttack : this.attack) {
             currentAttack.draw(batch);

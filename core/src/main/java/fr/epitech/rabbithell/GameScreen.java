@@ -327,6 +327,9 @@ public class GameScreen implements Screen {
         for (FusionAttack fusion : trainer.getFusions()) {
             fusion.drawGround(batch);
         }
+        for (Companion companion : trainer.getTeam()) {
+            companion.drawGroundAttacks(batch);
+        }
 
         for (Pickup pickup : pickups) {
             batch.draw(pickup.getSprite(), pickup.getPositionX(), pickup.getPositionY(),

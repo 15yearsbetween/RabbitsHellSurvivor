@@ -19,6 +19,7 @@ public abstract class AttackHit extends Entity {
     private final int hitFrame;
     private boolean hasStruck = false;
     private boolean striking = false;
+    private boolean onGround;
     private AttackEffect effect = AttackEffect.NONE;
     private float effectPower;
     private Color tint;
@@ -79,6 +80,15 @@ public abstract class AttackHit extends Entity {
     }
 
     /** Secondary effect (burn, slow, stun, knockback) applied to every enemy this hit touches. */
+    /** Ground hits (zones, puddles...) are drawn under the enemies and companions. */
+    public void setOnGround(boolean onGround) {
+        this.onGround = onGround;
+    }
+
+    public boolean isOnGround() {
+        return onGround;
+    }
+
     public void setEffect(AttackEffect effect, float power) {
         this.effect = effect == null ? AttackEffect.NONE : effect;
         this.effectPower = power;

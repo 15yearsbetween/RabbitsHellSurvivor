@@ -43,6 +43,7 @@ public class GroundZoneBehavior implements SkillBehavior {
         AreaHit zone = new AreaHit(sheet, AreaHit.Shape.CIRCLE, AreaHit.DamageMode.TICK, spec.damage, spec.tick,
                 spec.duration, (age, out) -> out.set(x, y), age -> spec.size / 2f, age -> 0f);
         zone.loop(spec.loopFrames > 0 ? spec.loopFrames : sheet.getRowCount(), spec.frameTime);
+        zone.setOnGround(true);
         if (spec.heal > 0) {
             zone.heals(attack.trainer(), spec.heal);
         }
