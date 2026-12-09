@@ -10,7 +10,7 @@ Développé en Java 21 avec [libGDX](https://libgdx.com/) par le studio **15year
 
 Tu incarnes une carotte perdue sur une carte de 8192 × 8192 px, envahie par des lapins corrompus. Tes compagnons attaquent automatiquement. Toi, tu te déplaces, tu ramasses l'expérience et tu fais les bons choix à chaque niveau.
 
-- **12 lignées de compagnons**, 3 par élément. Elles évoluent aux niveaux 4 et 8, jusqu'au niveau 10. Tu choisis ton starter parmi 4 d'entre elles (une par élément).
+- **12 lignées de compagnons**, 3 par élément. Elles peuvent évoluer aux niveaux 4 et 8, jusqu'au niveau 10. Le jeu te demande chaque fois si tu veux faire évoluer ton prédateur : si tu refuses, il garde sa forme pour toujours mais continue de gagner des niveaux. Tu choisis ton starter parmi 4 d'entre elles (une par élément).
 - **Capture** : à chaque partie, un compagnon sauvage tiré au sort t'attend dans le coin de la carte de chaque élément. L'équipe compte au maximum 4 compagnons.
 - **Fusions** : deux compagnons d'éléments différents arrivés au niveau 10 peuvent fusionner une fois. Ils débloquent une attaque spéciale permanente : Orage ascendant, Tsunami électrique, Éruption de vapeur, Nénuphar engloutissant, Ronces infernales ou Anneau foudroyant.
 - **Combos** : deux prédateurs du **même** élément arrivés au niveau 10 peuvent s'unir, avec la même règle que les fusions (une seule fois par compagnon). Ils débloquent une attaque permanente :

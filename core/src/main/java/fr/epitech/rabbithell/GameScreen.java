@@ -13,6 +13,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import fr.epitech.rabbithell.ui.EvolutionScene;
 import fr.epitech.rabbithell.ui.LevelUpMenu;
 import fr.epitech.rabbithell.Entity.Upgrade;
 import fr.epitech.rabbithell.Entity.combat.EvolutionLine;
@@ -42,7 +43,7 @@ import fr.epitech.rabbithell.ui.PauseMenu;
 public class GameScreen implements Screen {
 
     private enum GameState {
-        PLAYING, PAUSED, LEVEL_UP
+        PLAYING, PAUSED, LEVEL_UP, EVOLUTION
     }
 
     private static final float TRAINER_SIZE = 50;
@@ -55,6 +56,7 @@ public class GameScreen implements Screen {
     private GameState state = GameState.PLAYING;
     private PauseMenu pauseMenu;
     private LevelUpMenu levelUpMenu;
+    private EvolutionScene evolutionScene;
 
     private final RabbitHellSurvivor game;
     private OrthographicCamera camera;
@@ -151,6 +153,7 @@ public class GameScreen implements Screen {
             hud = new Hud();
             pauseMenu = new PauseMenu();
             levelUpMenu = new LevelUpMenu();
+            evolutionScene = new EvolutionScene();
         }
 
         resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
@@ -222,6 +225,9 @@ public class GameScreen implements Screen {
         if (state == GameState.LEVEL_UP) {
             levelUpMenu.draw(batch);
         }
+        if (state == GameState.EVOLUTION) {
+            evolutionScene.draw(batch);
+        }
     }
 
     private boolean handleInput() {
@@ -230,11 +236,11 @@ public class GameScreen implements Screen {
             if (chosen != null) {
                 chosen.apply(trainer);
                 trainer.consumeLevelUp();
-                if (trainer.hasPendingLevelUp()) {
-                    levelUpMenu.open(trainer);
-                } else {
-                    state = GameState.PLAYING;
-                }
+                continueAfterLevelUp();
+            }
+        } else if (state == GameState.EVOLUTION) {
+            if (evolutionScene.handleInput()) {
+                continueAfterLevelUp();
             }
         } else if (state == GameState.PAUSED) {
             PauseMenu.Action action = pauseMenu.handleInput();
@@ -249,6 +255,26 @@ public class GameScreen implements Screen {
             pauseMenu.reset();
         }
         return true;
+    }
+
+    /**
+     * After a level-up choice: first ask about any companion ready to evolve, then show the
+     * remaining level-ups, then resume the game.
+     */
+    private void continueAfterLevelUp() {
+        for (Companion companion : trainer.getTeam()) {
+            if (companion.canEvolve()) {
+                evolutionScene.open(companion);
+                state = GameState.EVOLUTION;
+                return;
+            }
+        }
+        if (trainer.hasPendingLevelUp()) {
+            levelUpMenu.open(trainer);
+            state = GameState.LEVEL_UP;
+        } else {
+            state = GameState.PLAYING;
+        }
     }
 
     private void updateGame(float delta) {
@@ -523,6 +549,10 @@ public class GameScreen implements Screen {
             pauseMenu = null;
         }
 
+        if (evolutionScene != null) {
+            evolutionScene.dispose();
+            evolutionScene = null;
+        }
         if (levelUpMenu != null) {
             levelUpMenu.dispose();
             levelUpMenu = null;
