@@ -8,7 +8,8 @@ public class CompanionLevelUpgrade extends Upgrade {
     private final Companion companion;
 
     public CompanionLevelUpgrade(Companion companion) {
-        super(companion.getName() + " niv. +1", "Passe au niveau " + (companion.getLevel() + 1));
+        super(companion.getName() + " niv. +1", "Passe au niveau " + (companion.getLevel() + 1)
+                + (companion.evolvesAtNextLevel() ? "\n\nIl pourra évoluer !" : ""));
         this.companion = companion;
     }
 

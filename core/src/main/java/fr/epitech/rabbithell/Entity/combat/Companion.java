@@ -24,6 +24,8 @@ public class Companion extends Entity {
     private static final int[] EVOLUTION_LEVELS = { 4, 8 };
     private EvolutionLine evolutionLine;
     private int stage = 0;
+    /** Set when the player refused an evolution: the companion keeps its form for good. */
+    private boolean evolutionLocked = false;
     private Trainer attackTrainer;
     private List<Enemy> attackEnemies;
 
@@ -75,17 +77,54 @@ public class Companion extends Entity {
             return;
         }
         this.level = this.level + 1;
-        if (evolutionLine == null) {
-            return;
+        // the evolution itself is not automatic: the game asks the player (see EvolutionScene)
+    }
+
+    /** True when the companion reached the level of its next form and the player has not refused before. */
+    public boolean canEvolve() {
+        return evolvesAt(level);
+    }
+
+    /** True when gaining one more level would make the evolution possible (shown on the level-up card). */
+    public boolean evolvesAtNextLevel() {
+        return level < MAX_LEVEL && !canEvolve() && evolvesAt(level + 1);
+    }
+
+    private boolean evolvesAt(int someLevel) {
+        if (evolutionLine == null || evolutionLocked) {
+            return false;
         }
         boolean hasNextForm = stage + 1 < evolutionLine.getStageCount();
         boolean hasNextLevel = stage < EVOLUTION_LEVELS.length;
-        if (hasNextForm && hasNextLevel && level >= EVOLUTION_LEVELS[stage]) {
-            evolve();
-        }
+        return hasNextForm && hasNextLevel && someLevel >= EVOLUTION_LEVELS[stage];
     }
 
-    private void evolve() {
+    /** The player said no: the companion keeps its current form and will never evolve again. */
+    public void refuseEvolution() {
+        evolutionLocked = true;
+    }
+
+    /** Form number, starting at 1. */
+    public int getStage() {
+        return stage + 1;
+    }
+
+    public String getSpritePath() {
+        return evolutionLine == null ? null : evolutionLine.getSpritePath(stage);
+    }
+
+    /** Picture of the next form (used by the evolution animation), or null. */
+    public String getNextSpritePath() {
+        if (evolutionLine == null || stage + 1 >= evolutionLine.getStageCount()) {
+            return null;
+        }
+        return evolutionLine.getSpritePath(stage + 1);
+    }
+
+    public void evolve() {
+        if (!canEvolve()) {
+            return;
+        }
         String oldName = this.name;
         this.stage = this.stage + 1;
         this.name = evolutionLine.getName(stage);
