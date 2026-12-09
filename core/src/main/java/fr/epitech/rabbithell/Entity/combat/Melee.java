@@ -1,5 +1,8 @@
 package fr.epitech.rabbithell.Entity.combat;
 
+import java.util.Set;
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
+
 public class Melee extends Attack {
     private final MeleeType meleeType;
 
@@ -18,4 +21,29 @@ public class Melee extends Attack {
         return hit;
     }
 
+    @Override
+    protected Keyword getElement() {
+        return meleeType.getElement();
+    }
+
+    @Override
+    protected Keyword getReach() {
+        return Keyword.CORPS_A_CORPS;
+    }
+
+    @Override
+    protected Set<Keyword> getShapes() {
+        return Set.of();
+    }
+
+    @Override
+    protected boolean isContinuous() {
+        return false;
+    }
+
+    @Override
+    protected Set<Keyword> getEffectKeywords() {
+        Keyword effect = meleeType.getEffect().keyword();
+        return effect == null ? Set.of() : Set.of(effect);
+    }
 }

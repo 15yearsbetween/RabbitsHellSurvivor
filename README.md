@@ -60,14 +60,28 @@ Chaque espèce a sa propre attaque, et chaque lignée garde une identité :
 
 Effets possibles : **brûlure** (dégâts dans le temps), **ralentissement**, **étourdissement** et **recul**. Un lapin touché prend la couleur de son effet. Les boss résistent au ralentissement et ne subissent ni étourdissement ni recul.
 
+#### Mots-clés des attaques
+
+Chaque attaque porte des mots-clés, qui serviront aux futurs bonus passifs (par exemple « +20 % de dégâts aux attaques *Feu* ») :
+
+| Catégorie | Mots-clés | Règle |
+|---|---|---|
+| Élément | Feu, Eau, Plante, Électrik, Neutre | Écrit à la main sur chaque attaque (Neutre pour les attaques physiques). Deux éléments pour les fusions. |
+| Portée | Corps à corps, Distance, Autour de soi | Déduite du comportement. |
+| Forme | Projectile, Rayon, Zone, Aura, Orbitale, Onde | Déduite du comportement. Les frappes du ciel comptent comme Orbitale, les chaînes comme Rayon. |
+| Rythme | Continu, Lourd, Rapide | Continu si l'attaque blesse par intervalles ; sinon Lourd à partir de 80 dégâts ou 2,2 s de recharge ; sinon Rapide jusqu'à 1,3 s de recharge. |
+| Effet | Brûlure, Ralentissement, Étourdissement, Recul, Soin | Déduit des effets de l'attaque. |
+
+Dans le code : `Attack.getKeywords()` et `Attack.hasKeyword(...)`, enum `Keyword` (les seuils y sont regroupés).
+
 #### Ajouter une attaque
 
 Les attaques à comportement (orbitale, aura, zone au sol, projectile, fouet, frappes aléatoires, onde de choc, vague) sont dans `Entity/combat/skill/`. Pour en créer une nouvelle :
 
-1. ajouter une ligne dans l'enum `Skill` : un comportement existant + ses chiffres (`SkillSpec`) ;
+1. ajouter une ligne dans l'enum `Skill` : un comportement existant + ses chiffres (`SkillSpec`), sans oublier son élément (`.element(Keyword.FEU)`) ;
 2. la donner à une espèce dans `CompanionAttack`.
 
-Pour un mouvement vraiment nouveau, écrire une classe qui implémente `SkillBehavior`.
+Pour un mouvement vraiment nouveau, écrire une classe qui implémente `SkillBehavior` (elle dit aussi sa portée, sa forme et si elle blesse en continu).
 
 ### Les lapins
 

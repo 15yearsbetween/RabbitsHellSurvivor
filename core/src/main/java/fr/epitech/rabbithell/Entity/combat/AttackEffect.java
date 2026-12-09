@@ -1,5 +1,7 @@
 package fr.epitech.rabbithell.Entity.combat;
 
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
+
 import fr.epitech.rabbithell.Entity.enemy.Enemy;
 
 /**
@@ -46,6 +48,22 @@ public enum AttackEffect {
 
     public static final float BURN_DURATION = 3f;
     public static final float SLOW_DURATION = 2f;
+
+    /** Keyword of the effect, or null for NONE. */
+    public Keyword keyword() {
+        switch (this) {
+            case BURN:
+                return Keyword.BRULURE;
+            case SLOW:
+                return Keyword.RALENTISSEMENT;
+            case STUN:
+                return Keyword.ETOURDISSEMENT;
+            case KNOCKBACK:
+                return Keyword.RECUL;
+            default:
+                return null;
+        }
+    }
 
     public abstract void apply(Enemy enemy, float power, float sourceX, float sourceY);
 }

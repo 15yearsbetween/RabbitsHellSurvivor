@@ -1,12 +1,15 @@
 package fr.epitech.rabbithell.Entity.combat;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
 import fr.epitech.rabbithell.Entity.enemy.Enemy;
 import fr.epitech.rabbithell.graphics.SpriteSheet;
 
@@ -96,6 +99,45 @@ public abstract class Attack {
 
     protected Trainer getTrainer() {
         return this.trainer;
+    }
+
+    /**
+     * Keywords of this attack (element, reach, shape, rhythm, effects), for passive bonuses.
+     * Only the element is written by hand; the rest comes from the attack's numbers and behaviour,
+     * so the keywords stay right when an attack is rebalanced.
+     */
+    public final Set<Keyword> getKeywords() {
+        Set<Keyword> keywords = EnumSet.noneOf(Keyword.class);
+        keywords.add(getElement());
+        keywords.add(getReach());
+        keywords.addAll(getShapes());
+        Keyword rhythm = Keyword.rhythm(getDamage(), getCdr(), isContinuous());
+        if (rhythm != null) {
+            keywords.add(rhythm);
+        }
+        keywords.addAll(getEffectKeywords());
+        return keywords;
+    }
+
+    public final boolean hasKeyword(Keyword keyword) {
+        return getKeywords().contains(keyword);
+    }
+
+    /** Element of the attack (Neutre for purely physical attacks). */
+    protected abstract Keyword getElement();
+
+    /** Corps à corps, Distance or Autour de soi. */
+    protected abstract Keyword getReach();
+
+    /** Projectile, Rayon, Zone... (empty for a plain melee strike). */
+    protected abstract Set<Keyword> getShapes();
+
+    /** True when the attack hurts by intervals (rays, auras, zones...). */
+    protected abstract boolean isContinuous();
+
+    /** Status effects the attack applies (empty by default). */
+    protected Set<Keyword> getEffectKeywords() {
+        return Set.of();
     }
 
     public int getDamage() {

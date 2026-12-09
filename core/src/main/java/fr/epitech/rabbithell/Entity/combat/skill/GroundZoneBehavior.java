@@ -1,5 +1,8 @@
 package fr.epitech.rabbithell.Entity.combat.skill;
 
+import java.util.Set;
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
+
 import java.util.List;
 
 import fr.epitech.rabbithell.Entity.combat.AttackHit;
@@ -54,5 +57,20 @@ public class GroundZoneBehavior implements SkillBehavior {
             zone.heals(attack.trainer(), spec.heal);
         }
         return zone;
+    }
+
+    @Override
+    public Keyword reach() {
+        return placement == Placement.TRAINER ? Keyword.AUTOUR_DE_SOI : Keyword.DISTANCE;
+    }
+
+    @Override
+    public Set<Keyword> shapes() {
+        return Set.of(Keyword.ZONE);
+    }
+
+    @Override
+    public boolean continuous() {
+        return true;
     }
 }

@@ -2,6 +2,10 @@
 package fr.epitech.rabbithell.Entity.combat;
 
 import java.util.Arrays;
+import java.util.EnumSet;
+import java.util.Set;
+
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
 
 public enum FusionType {
     STORM("Feu", "Electrique", "Orage ascendant",
@@ -142,5 +146,22 @@ public enum FusionType {
     private boolean matches(String first, String second) {
         return firstType.equals(first)
                 && secondType.equals(second);
+    }
+
+    /**
+     * Keywords of the fusion. The two elements come from the fused companions; the rest is written
+     * by hand because each fusion has its own code in FusionAttack.
+     */
+    public Set<Keyword> getKeywords() {
+        Set<Keyword> keywords = EnumSet.of(Keyword.ofType(firstType), Keyword.ofType(secondType));
+        switch (this) {
+            case STORM -> keywords.addAll(Set.of(Keyword.DISTANCE, Keyword.ORBITALE, Keyword.LOURD));
+            case WAVE -> keywords.addAll(Set.of(Keyword.DISTANCE, Keyword.ONDE, Keyword.RAYON, Keyword.LOURD));
+            case STEAM -> keywords.addAll(Set.of(Keyword.DISTANCE, Keyword.ZONE, Keyword.LOURD, Keyword.BRULURE));
+            case LOTUS -> keywords.addAll(Set.of(Keyword.DISTANCE, Keyword.ZONE, Keyword.LOURD));
+            case VINE -> keywords.addAll(Set.of(Keyword.AUTOUR_DE_SOI, Keyword.ORBITALE, Keyword.CONTINU));
+            case RING -> keywords.addAll(Set.of(Keyword.AUTOUR_DE_SOI, Keyword.AURA, Keyword.CONTINU));
+        }
+        return keywords;
     }
 }

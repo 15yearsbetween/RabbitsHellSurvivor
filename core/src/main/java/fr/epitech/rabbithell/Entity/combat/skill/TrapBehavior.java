@@ -1,5 +1,8 @@
 package fr.epitech.rabbithell.Entity.combat.skill;
 
+import java.util.Set;
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
+
 import java.util.List;
 
 import fr.epitech.rabbithell.Entity.combat.AttackHit;
@@ -46,5 +49,20 @@ public class TrapBehavior implements SkillBehavior {
                 spec.duration, STRIKE_DELAY + spec.duration, (age, out) -> out.set(x, y),
                 age -> spec.size / 2f, age -> 0f);
         return hit.delay(STRIKE_DELAY);
+    }
+
+    @Override
+    public Keyword reach() {
+        return Keyword.DISTANCE;
+    }
+
+    @Override
+    public Set<Keyword> shapes() {
+        return Set.of(Keyword.ZONE);
+    }
+
+    @Override
+    public boolean continuous() {
+        return false;
     }
 }

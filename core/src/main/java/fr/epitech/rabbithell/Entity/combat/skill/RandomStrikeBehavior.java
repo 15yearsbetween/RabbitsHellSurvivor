@@ -1,5 +1,8 @@
 package fr.epitech.rabbithell.Entity.combat.skill;
 
+import java.util.Set;
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -45,5 +48,21 @@ public class RandomStrikeBehavior implements SkillBehavior {
             attack.spawnFollowUp(x, y, delay + spec.duration * spec.impactAt);
         }
         return hits;
+    }
+
+    @Override
+    public Keyword reach() {
+        return Keyword.DISTANCE;
+    }
+
+    /** Strikes falling from the sky count as Orbitale. */
+    @Override
+    public Set<Keyword> shapes() {
+        return Set.of(Keyword.ORBITALE);
+    }
+
+    @Override
+    public boolean continuous() {
+        return false;
     }
 }

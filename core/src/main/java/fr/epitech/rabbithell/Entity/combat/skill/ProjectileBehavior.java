@@ -1,5 +1,8 @@
 package fr.epitech.rabbithell.Entity.combat.skill;
 
+import java.util.Set;
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -55,5 +58,20 @@ public class ProjectileBehavior implements SkillBehavior {
             hits.add(hit);
         }
         return hits;
+    }
+
+    @Override
+    public Keyword reach() {
+        return Keyword.DISTANCE;
+    }
+
+    @Override
+    public Set<Keyword> shapes() {
+        return Set.of(Keyword.PROJECTILE);
+    }
+
+    @Override
+    public boolean continuous() {
+        return false;
     }
 }

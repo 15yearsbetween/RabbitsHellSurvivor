@@ -1,5 +1,9 @@
 package fr.epitech.rabbithell.Entity.combat.skill;
 
+import java.util.Set;
+import java.util.EnumSet;
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
+
 import java.util.List;
 
 import fr.epitech.rabbithell.Entity.combat.Attack;
@@ -130,5 +134,47 @@ public class SkillAttack extends Attack {
         if (followUpSheet != null) {
             followUpSheet.dispose();
         }
+    }
+
+    @Override
+    protected Keyword getElement() {
+        return skill.spec().element;
+    }
+
+    @Override
+    protected Keyword getReach() {
+        return skill.behavior().reach();
+    }
+
+    /** Shapes of the skill, plus those of what it leaves behind (a lava puddle adds Zone). */
+    @Override
+    protected Set<Keyword> getShapes() {
+        Set<Keyword> shapes = EnumSet.noneOf(Keyword.class);
+        shapes.addAll(skill.behavior().shapes());
+        if (skill.followUp() != null) {
+            shapes.addAll(skill.followUp().behavior().shapes());
+        }
+        return shapes;
+    }
+
+    /** The rhythm is read on the main hit only. */
+    @Override
+    protected boolean isContinuous() {
+        return skill.behavior().continuous();
+    }
+
+    @Override
+    protected Set<Keyword> getEffectKeywords() {
+        Set<Keyword> effects = EnumSet.noneOf(Keyword.class);
+        for (SkillSpec spec : skill.followUp() == null ? List.of(skill.spec())
+                : List.of(skill.spec(), skill.followUp().spec())) {
+            if (spec.effect.keyword() != null) {
+                effects.add(spec.effect.keyword());
+            }
+            if (spec.heal > 0) {
+                effects.add(Keyword.SOIN);
+            }
+        }
+        return effects;
     }
 }
