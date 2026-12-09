@@ -1,5 +1,8 @@
 package fr.epitech.rabbithell.Entity.combat.skill;
 
+import java.util.Set;
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,5 +38,20 @@ public class OrbitalBehavior implements SkillBehavior {
             hits.add(orb);
         }
         return hits;
+    }
+
+    @Override
+    public Keyword reach() {
+        return Keyword.AUTOUR_DE_SOI;
+    }
+
+    @Override
+    public Set<Keyword> shapes() {
+        return Set.of(Keyword.ORBITALE);
+    }
+
+    @Override
+    public boolean continuous() {
+        return true;
     }
 }

@@ -3,6 +3,7 @@ package fr.epitech.rabbithell.Entity.combat.skill;
 import com.badlogic.gdx.graphics.Color;
 
 import fr.epitech.rabbithell.Entity.combat.AttackEffect;
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
 
 /**
  * Numbers describing one skill. Written as a chain of named values so each line of {@link Skill}
@@ -29,6 +30,7 @@ public final class SkillSpec {
     float pictureShiftY;
     float impactAt;
     Skill followUp;
+    Keyword element;
     float frameTime = 0.1f;
 
     private SkillSpec(String image) {
@@ -42,6 +44,9 @@ public final class SkillSpec {
 
     /** Path of the image, relative to the assets folder. */
     public String getImage() { return image; }
+
+    /** Element keyword, written by hand (Neutre for purely physical attacks). */
+    public SkillSpec element(Keyword value) { this.element = value; return this; }
 
     /** Number of frames stacked in the image (6 by default). */
     public SkillSpec frames(int count) { this.frames = count; return this; }

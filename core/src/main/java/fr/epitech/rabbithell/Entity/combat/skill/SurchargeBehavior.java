@@ -1,5 +1,7 @@
 package fr.epitech.rabbithell.Entity.combat.skill;
 
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -49,5 +51,21 @@ public class SurchargeBehavior implements SkillBehavior {
             }
         };
         return hit.delay(delay);
+    }
+
+    @Override
+    public Keyword reach() {
+        return Keyword.DISTANCE;
+    }
+
+    /** Chains count as rays. */
+    @Override
+    public Set<Keyword> shapes() {
+        return Set.of(Keyword.RAYON);
+    }
+
+    @Override
+    public boolean continuous() {
+        return false;
     }
 }

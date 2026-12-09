@@ -18,6 +18,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
 import fr.epitech.rabbithell.Entity.enemy.Enemy;
 import fr.epitech.rabbithell.Entity.Entity;
 import fr.epitech.rabbithell.graphics.SpriteSheet;
@@ -441,6 +442,11 @@ public final class FusionAttack {
     }
 
     private record Geyser(Enemy target, Vector2 point, float start) { }
+
+    /** Keywords of the fusion (see FusionType#getKeywords). */
+    public Set<Keyword> getKeywords() {
+        return kind.getKeywords();
+    }
 
     private static final class Burn {
         private int remaining = BURN_TICKS;

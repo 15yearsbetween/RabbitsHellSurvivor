@@ -1,5 +1,8 @@
 package fr.epitech.rabbithell.Entity.combat;
 
+import java.util.Set;
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
+
 import java.util.List;
 import fr.epitech.rabbithell.Entity.enemy.Enemy;
 import fr.epitech.rabbithell.graphics.SpriteSheet;
@@ -39,5 +42,26 @@ public class ChainLightning extends Attack {
     public void dispose() {
         super.dispose();
         linkSheet.dispose();
+    }
+
+    @Override
+    protected Keyword getElement() {
+        return rayType.getElement();
+    }
+
+    @Override
+    protected Keyword getReach() {
+        return Keyword.DISTANCE;
+    }
+
+    /** Chains count as rays. */
+    @Override
+    protected Set<Keyword> getShapes() {
+        return Set.of(Keyword.RAYON);
+    }
+
+    @Override
+    protected boolean isContinuous() {
+        return false;
     }
 }

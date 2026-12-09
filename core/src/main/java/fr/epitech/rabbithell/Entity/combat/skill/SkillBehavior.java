@@ -1,8 +1,10 @@
 package fr.epitech.rabbithell.Entity.combat.skill;
 
 import java.util.List;
+import java.util.Set;
 
 import fr.epitech.rabbithell.Entity.combat.AttackHit;
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
 
 /**
  * How a skill touches the enemies (Strategy pattern): orbiting objects, aura, ground zone, projectile...
@@ -15,4 +17,13 @@ public interface SkillBehavior {
      * (for example no enemy in range): the cooldown is then not consumed.
      */
     List<AttackHit> cast(SkillAttack attack);
+
+    /** Reach keyword: Corps à corps, Distance or Autour de soi. */
+    Keyword reach();
+
+    /** Shape keywords (Projectile, Zone, Aura...). */
+    Set<Keyword> shapes();
+
+    /** True when the hits hurt by intervals rather than once. */
+    boolean continuous();
 }

@@ -1,5 +1,8 @@
 package fr.epitech.rabbithell.Entity.combat;
 
+import java.util.Set;
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
+
 public class Ray extends Attack {
     private final RayType rayType;
 
@@ -30,5 +33,25 @@ public class Ray extends Attack {
                 rayType.getThickness(),
                 this::getLifetime,
                 rayType.hasContinuousDamage());
+    }
+
+    @Override
+    protected Keyword getElement() {
+        return rayType.getElement();
+    }
+
+    @Override
+    protected Keyword getReach() {
+        return Keyword.DISTANCE;
+    }
+
+    @Override
+    protected Set<Keyword> getShapes() {
+        return Set.of(Keyword.RAYON);
+    }
+
+    @Override
+    protected boolean isContinuous() {
+        return rayType.hasContinuousDamage();
     }
 }

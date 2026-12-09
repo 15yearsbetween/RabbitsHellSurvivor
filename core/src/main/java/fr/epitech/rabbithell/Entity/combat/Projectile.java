@@ -1,5 +1,8 @@
 package fr.epitech.rabbithell.Entity.combat;
 
+import java.util.Set;
+import fr.epitech.rabbithell.Entity.combat.keyword.Keyword;
+
 import java.util.List;
 import java.util.ArrayList;
 import com.badlogic.gdx.graphics.g2d.Batch;
@@ -116,5 +119,25 @@ public class Projectile extends Attack {
         if (linkSheet != null) {
             linkSheet.dispose();
         }
+    }
+
+    @Override
+    protected Keyword getElement() {
+        return projectileType.getElement();
+    }
+
+    @Override
+    protected Keyword getReach() {
+        return Keyword.DISTANCE;
+    }
+
+    @Override
+    protected Set<Keyword> getShapes() {
+        return Set.of(Keyword.PROJECTILE);
+    }
+
+    @Override
+    protected boolean isContinuous() {
+        return false;
     }
 }
